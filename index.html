@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bet dá Sorte — Gerador de Criativo</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" onerror="window.__h2cfail=1"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root{--navy-bg:#0c1430;--gold:#f5c84b;--chevron:#f4b22d;--white:#fff;--gray:#8893ad;--teal:#43cabf;--oddsbox:#26375c;}
   *{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased;}
@@ -41,6 +43,40 @@
     align-items:center;justify-content:center;padding:34px 28px;transition:height .2s ease;color:#fff;
     background:radial-gradient(95% 55% at 50% -2%, rgba(245,200,75,.18) 0%, rgba(245,200,75,0) 52%), radial-gradient(120% 100% at 50% 115%, #101c3d 0%, #060c1d 62%), linear-gradient(180deg,#0b1430,#070d20);}
   .creative.r45{height:540px;}.creative.r11{height:432px;}.creative.r916{height:768px;}
+  .creative.r32{width:450px;height:300px;padding:10px 14px;}
+  /* Layout 450x300 (paisagem, 2 colunas) */
+  #r32layout{display:none;position:relative;z-index:2;width:100%;height:100%;flex-direction:column;text-align:left;}
+  .creative.r32 .content{display:none;}
+  .creative.r32 #r32layout{display:flex;}
+  .r32-main{display:flex;gap:12px;flex:1;min-height:0;align-items:stretch;}
+  .r32-left{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:6px;}
+  .r32-brand{height:21px;}.r32-brand img{height:100%;display:block;}
+  .r32-title{font-family:'Poppins',-apple-system,system-ui,sans-serif;font-weight:800;font-size:19px;text-transform:uppercase;letter-spacing:.5px;color:#fff;line-height:1;}
+  .r32-right{flex:0 0 122px;display:flex;align-items:stretch;}
+  .r32-odds{width:100%;font-family:'Poppins',-apple-system,system-ui,sans-serif;background:linear-gradient(180deg,rgba(8,14,32,.72),rgba(8,14,32,.45));border-radius:14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);padding:10px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;}
+  .r32-lbl{font-family:'Poppins',-apple-system,system-ui,sans-serif;font-size:8px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#7e8cae;}
+  .r32-o-old{display:flex;flex-direction:column;align-items:center;}
+  .r32-oldval{font-family:'Poppins',-apple-system,system-ui,sans-serif;font-size:16px;font-weight:600;color:#90a0c2;text-decoration:line-through;text-decoration-color:#62719c;}
+  .r32-o-new{width:100%;background:#f5c84b;border:1px solid #e3ab15;border-bottom:3px solid #c8920a;border-radius:10px;padding:7px 4px;display:flex;flex-direction:column;align-items:center;}
+  .r32-o-new .r32-lbl{color:#7a4f00;}
+  .r32-newval{font-family:'Poppins',-apple-system,system-ui,sans-serif;font-size:30px;font-weight:800;color:#1a1205;line-height:1;letter-spacing:-.5px;}
+  .r32-foot{font-size:7px;line-height:1.4;color:#8fa0c2;text-align:center;margin-top:7px;}
+  .r32-foot b{color:#c9d2e8;}
+  .creative.r32 .chips{margin-bottom:5px;}
+  .creative.r32 .teams{margin-bottom:5px;gap:7px;}
+  .creative.r32 .teams .tname{font-size:15px;}
+  .creative.r32 .teams .flag{width:22px;height:16px;}
+  .creative.r32 .teams .flag.crest{width:20px;height:20px;}
+  .creative.r32 .teams .vs{font-size:9px;}
+  .creative.r32 .timeline{gap:5px;margin-bottom:0;}
+  .creative.r32 .sel-market{font-size:9px;}
+  .creative.r32 .sel-pick{font-size:12px;}
+  .creative.r32 .sel-dot{width:9px;height:9px;}
+  .creative.r32 .legs{gap:5px;margin-bottom:0;}
+  .creative.r32 .leg{padding:6px 9px;}
+  .creative.r32 .leg-tn{font-size:13px;}
+  .creative.r32 .leg-pick{font-size:11.5px;}
+  .creative.r32 .mkt{font-size:11px;}.creative.r32 .pick{font-size:16px;}
   .creative.bordered{border:5px solid #fff;}
   .bglayer{position:absolute;inset:0;background-size:cover;background-position:center;z-index:0;display:none;}
   .overlay{position:absolute;inset:0;z-index:1;display:none;}
@@ -77,6 +113,21 @@
   .sel-body{flex:1;min-width:0;}
   .sel-market{color:#8fa0c2;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;display:flex;align-items:center;gap:6px;}
   .sel-pick{color:#fff;font-weight:800;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;letter-spacing:-.2px;}
+  .legs{display:flex;flex-direction:column;gap:11px;margin-bottom:16px;position:relative;z-index:1;}
+  .leg{background:rgba(8,14,32,.5);border-radius:12px;padding:9px 12px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);}
+  .leg-teams{display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap;}
+  .leg-teams .flag{width:24px;height:18px;border-radius:4px;object-fit:cover;box-shadow:0 0 0 1.2px rgba(255,255,255,.18);flex-shrink:0;}
+  .leg-teams .flag.crest{width:24px;height:24px;border-radius:0;object-fit:contain;box-shadow:none;background:transparent;}
+  .leg-tn{font-weight:800;font-size:15px;letter-spacing:-.3px;color:#fff;}
+  .leg-teams .vs{color:#7e8cae;font-weight:800;font-size:10px;text-transform:uppercase;letter-spacing:1px;}
+  .leg-pick{color:#fff;font-weight:700;font-size:13.5px;line-height:1.4;}
+  .leg-pick + .leg-pick{margin-top:1px;}
+  .leg-mkt{color:#8fa0c2;font-weight:600;}
+  .gsels{margin-top:2px;}
+  .gsel{background:#0a1226;border:1px solid #1d2a4a;border-radius:8px;padding:8px;margin-top:6px;}
+  .gsel-hd{font-size:9.5px;text-transform:uppercase;letter-spacing:.4px;color:#9aa6c8;margin-bottom:5px;display:flex;justify-content:space-between;align-items:center;}
+  .gsx{background:none;border:1px solid #2a3a63;color:#aab4d6;border-radius:6px;cursor:pointer;font-size:12px;line-height:1;padding:2px 7px;}
+  .odds-disc{font-size:10px;font-weight:600;color:#9aa6c8;text-align:center;margin-top:9px;letter-spacing:.3px;position:relative;z-index:1;}
   .odds{display:flex;align-items:stretch;gap:9px;border-radius:16px;padding:7px;position:relative;z-index:1;background:linear-gradient(180deg, rgba(8,14,32,.72), rgba(8,14,32,.45));box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);}
   .odds-old{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:7px;}
   .odds-old .lbl{font-size:9px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;color:#7e8cae;margin-bottom:3px;}
@@ -106,16 +157,23 @@
     </div>
     <input id="f_b2" value="" placeholder="Oferta para Novo Jogador! (deixe vazio se não for)" style="margin-top:8px">
 
-    <label>País — Casa</label>
+    <label>Tipo de bilhete</label>
+    <div class="fmtgroup">
+      <button class="fmtbtn modebtn active" data-mode="same">UM JOGO</button>
+      <button class="fmtbtn modebtn" data-mode="multi">MÚLTIPLAS</button>
+    </div>
+
+    <!-- MODO: MESMO JOGO -->
+    <div id="same-mode">
+    <label>País / Time — Casa</label>
     <div class="row2"><div style="flex:2"><input id="f_home" value="Arábia Saudita"></div><div><input id="f_homeflag" placeholder="auto"></div></div>
-    <label>País — Visitante</label>
+    <label>País / Time — Visitante</label>
     <div class="row2"><div style="flex:2"><input id="f_away" value="Uruguai"></div><div><input id="f_awayflag" placeholder="auto"></div></div>
 
     <label>Número de seleções</label>
     <div class="fmtgroup">
       <button class="fmtbtn selbtn" data-n="1">1 (simples)</button>
-      <button class="fmtbtn selbtn" data-n="2">2</button>
-      <button class="fmtbtn selbtn active" data-n="3">3</button>
+      <button class="fmtbtn selbtn active" data-n="combo">Combinada</button>
     </div>
 
     <!-- SINGLE -->
@@ -126,23 +184,18 @@
       <label>Seleção</label><input id="f_sel" value="Mais de 2.5">
     </div>
 
-    <!-- COMBO -->
+    <!-- COMBO (dinâmico, até 6) -->
     <div id="combo-fields">
-      <div class="selblock" id="selblock1">
-        <div class="selhdr">Seleção 1 <label class="dia"><input type="checkbox" id="f_d1"> 💎 destaque</label></div>
-        <input id="f_m1" value="Marcador" placeholder="Mercado">
-        <input id="f_p1" value="Darwin Núñez - Marcar a qualquer momento" placeholder="Seleção" style="margin-top:6px">
-      </div>
-      <div class="selblock" id="selblock2">
-        <div class="selhdr">Seleção 2 <label class="dia"><input type="checkbox" id="f_d2" checked> 💎 destaque</label></div>
-        <input id="f_m2" value="Resultado do 1º Tempo" placeholder="Mercado">
-        <input id="f_p2" value="Uruguai" placeholder="Seleção" style="margin-top:6px">
-      </div>
-      <div class="selblock" id="selblock3">
-        <div class="selhdr">Seleção 3 <label class="dia"><input type="checkbox" id="f_d3"> 💎 destaque</label></div>
-        <input id="f_m3" value="Resultado Final" placeholder="Mercado">
-        <input id="f_p3" value="Uruguai" placeholder="Seleção" style="margin-top:6px">
-      </div>
+      <div id="combo-list"></div>
+      <button type="button" class="smallbtn" id="add-sel" style="margin-top:8px">+ adicionar seleção (até 6)</button>
+    </div>
+    </div>
+
+    <!-- MODO: VÁRIOS JOGOS -->
+    <div id="multi-mode" style="display:none">
+      <div id="games-list"></div>
+      <button class="smallbtn" id="add-game" style="margin-top:8px">+ Adicionar jogo</button>
+      <div style="font-size:11px;color:#7e8cae;margin-top:6px">Cada jogo vira uma “perna” da múltipla. A arte reescala sozinha conforme você adiciona jogos.</div>
     </div>
 
     <div class="row2" style="margin-top:12px"><div><label>Odd antiga</label><input id="f_oold" value="3.27"></div><div><label>Odd nova</label><input id="f_onew" value="3.61"></div></div>
@@ -156,12 +209,15 @@
 
     <label style="display:flex;align-items:center;gap:7px;cursor:pointer;text-transform:none;letter-spacing:0;font-size:12px;color:#cdd5ea">
       <input type="checkbox" id="f_border" checked style="width:auto"> Borda branca</label>
+    <label style="display:flex;align-items:center;gap:7px;cursor:pointer;text-transform:none;letter-spacing:0;font-size:12px;color:#cdd5ea;margin-top:8px">
+      <input type="checkbox" id="f_hidelogo" style="width:auto"> Esconder logo no topo</label>
 
     <label>Formato</label>
     <div class="fmtgroup">
       <button class="fmtbtn fbtn active" data-r="r45">Feed 4:5</button>
       <button class="fmtbtn fbtn" data-r="r11">Quadrado</button>
       <button class="fmtbtn fbtn" data-r="r916">Stories 9:16</button>
+      <button class="fmtbtn fbtn" data-r="r32">450×300</button>
     </div>
 
     <button class="dl" id="download">⬇ Baixar PNG (alta resolução)</button>
@@ -180,6 +236,7 @@
         <div class="slip-wrap"><div class="slip combo" id="slip"></div></div>
         <div class="compliance">Autorizada pela Portaria SPA/MF nº 806, de 14 de abril de 2025. Jogos de aposta podem causar dependência patológica (ludopatia), transtorno de ansiedade, depressão e levar ao superendividamento. <b>+18 · Jogue com responsabilidade.</b></div>
       </div>
+      <div id="r32layout"></div>
     </div>
     <div class="note">Pré-visualização — use os botões para exportar.</div>
   </div>
@@ -206,58 +263,127 @@ const metaRow=(d,t,l)=>`<div class="meta-row"><span class="datetime"><span>${d}<
 const oddsBox=(o,n)=>`<div class="odds"><div class="odds-old"><span class="lbl">Antes</span><span class="val">${o}</span></div><div class="odds-arrow">${ARROW}</div><div class="odds-new"><span class="lbl">Turbinada</span><span class="val">${n}</span></div></div>`;
 const timeline=items=>`<div class="timeline">`+items.map(it=>`<div class="sel-item"><div class="sel-rail"><div class="sel-dot"></div></div><div class="sel-body"><div class="sel-market">${it.market}${it.diamond?(' '+DIAMOND):''}</div><div class="sel-pick">${it.pick}</div></div></div>`).join('')+`</div>`;
 
-let nSel=3;
+let umSub='combo', mode='same';
+const legRow=(home,away,hc,ac,sels)=>`<div class="leg"><div class="leg-teams">${flagImg(hc)}<span class="leg-tn">${home}</span><span class="vs">×</span>${flagImg(ac)}<span class="leg-tn">${away}</span></div>`+sels.map(s=>`<div class="leg-pick">${s.market?('<span class="leg-mkt">'+s.market+': </span>'):''}${s.pick}</div>`).join('')+`</div>`;
 function render(){
   const g=id=>document.getElementById(id).value;
+  const hideLogo=document.getElementById('f_hidelogo').checked;
   document.getElementById('c_title').innerHTML=g('f_title');
-  const home=g('f_home'),away=g('f_away');
-  const hc=flagCode(home,g('f_homeflag')),ac=flagCode(away,g('f_awayflag'));
-  let body=badgesRow(g('f_bb'),g('f_b1'),g('f_b2'));
+  const brandEl=document.querySelector('.brand'); if(brandEl) brandEl.style.display=hideLogo?'none':'';
+  const badges=badgesRow(g('f_bb'),g('f_b1'),g('f_b2'));
   const slip=document.getElementById('slip');
-  if(nSel===1){
-    slip.className='slip single';
-    body+=metaRow(g('f_date'),g('f_time'),g('f_league'))+teamsRow(home,away,hc,ac);
-    body+=`<div class="mkt">${g('f_market')}</div><div class="pick">${g('f_sel')}</div>`;
+  let main='', slipCls='slip';
+  if(mode==='multi'){
+    slipCls='slip multi';
+    const blocks=[...document.querySelectorAll('#games-list .game-block')];
+    main=`<div class="legs">`+blocks.map(bl=>{
+      const v=f=>{const el=bl.querySelector('[data-f="'+f+'"]');return el?el.value:'';};
+      const home=v('home'),away=v('away');
+      const hc=flagCode(home,v('hf')),ac=flagCode(away,v('af'));
+      const sels=[...bl.querySelectorAll('.gsel')].map(gs=>({market:gs.querySelector('[data-f="market"]').value,pick:gs.querySelector('[data-f="pick"]').value}));
+      return legRow(home,away,hc,ac,sels);
+    }).join('')+`</div>`;
+  }else if(umSub==='1'){
+    slipCls='slip single';
+    const home=g('f_home'),away=g('f_away');
+    const hc=flagCode(home,g('f_homeflag')),ac=flagCode(away,g('f_awayflag'));
+    main=metaRow(g('f_date'),g('f_time'),g('f_league'))+teamsRow(home,away,hc,ac)+`<div class="mkt">${g('f_market')}</div><div class="pick">${g('f_sel')}</div>`;
   }else{
-    slip.className='slip combo';
-    body+=teamsRow(home,away,hc,ac);
-    const items=[];
-    for(let i=1;i<=nSel;i++) items.push({market:g('f_m'+i),pick:g('f_p'+i),diamond:document.getElementById('f_d'+i).checked});
-    body+=timeline(items);
+    slipCls='slip combo';
+    const home=g('f_home'),away=g('f_away');
+    const hc=flagCode(home,g('f_homeflag')),ac=flagCode(away,g('f_awayflag'));
+    const items=[...document.querySelectorAll('#combo-list .csel')].map(bl=>({market:bl.querySelector('[data-f="market"]').value,pick:bl.querySelector('[data-f="pick"]').value,diamond:bl.querySelector('[data-f="dia"]').checked}));
+    main=teamsRow(home,away,hc,ac)+timeline(items);
   }
-  body+=oddsBox(g('f_oold'),g('f_onew'));
-  slip.innerHTML=body;
+  const o=g('f_oold'), n=g('f_onew');
+  const disc=`<div class="odds-disc">Odds sujeitas a alteração</div>`;
+  slip.className=slipCls;
+  slip.innerHTML=badges+main+oddsBox(o,n)+disc;
+  buildR32(badges,main,o,n,hideLogo,g('f_title'));
   fitContent();
 }
-const FMT_H={r45:540,r11:432,r916:768};
+function buildR32(badges,main,o,n,hideLogo,title){
+  const lay=document.getElementById('r32layout'); if(!lay)return;
+  const logo='';
+  const comp=document.querySelector('.compliance'); const compHtml=comp?comp.innerHTML:'';
+  const odds=`<div class="r32-odds"><div class="r32-o-new"><span class="r32-lbl">Turbinada</span><span class="r32-newval">${n}</span></div><div class="r32-o-old"><span class="r32-lbl">Antes</span><span class="r32-oldval">${o}</span></div></div>`;
+  lay.innerHTML=`<div class="r32-main"><div class="r32-left">${logo}<div class="r32-title">${title}</div>${badges}${main}</div><div class="r32-right">${odds}</div></div><div class="r32-foot">Odds sujeitas a alteração · ${compHtml}</div>`;
+}
+const FMT={r45:{w:432,h:540},r11:{w:432,h:432},r916:{w:432,h:768},r32:{w:450,h:300}};
+function curFmt(){const cr=document.getElementById('creative');return cr.classList.contains('r11')?'r11':cr.classList.contains('r916')?'r916':cr.classList.contains('r32')?'r32':'r45';}
 function fitContent(){
   const cr=document.getElementById('creative');
-  const content=document.querySelector('.content');
-  if(!cr||!content)return;
+  if(!cr)return;
+  const r=curFmt();
+  const content=(r==='r32')?document.getElementById('r32layout'):document.querySelector('.content');
+  if(!content)return;
   content.style.transform='none';
-  const r=cr.classList.contains('r11')?'r11':cr.classList.contains('r916')?'r916':'r45';
+  let measureH;
+  if(r==='r32'){content.style.height='auto';measureH=content.scrollHeight;content.style.height='';}
+  else{measureH=content.scrollHeight;}
+  const f0=FMT[r];
   const cs=getComputedStyle(cr);
-  const innerH=FMT_H[r]-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
-  const innerW=432-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
-  const f=Math.min(1, innerH/content.scrollHeight, innerW/content.scrollWidth);
+  const innerH=f0.h-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+  const innerW=f0.w-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+  const f=Math.min(1, innerH/measureH, innerW/content.scrollWidth);
   content.style.transformOrigin='center center';
   content.style.transform=f<1?('scale('+f.toFixed(4)+')'):'';
 }
 function setMode(n){
-  nSel=n;
-  document.querySelectorAll('.selbtn').forEach(b=>b.classList.toggle('active',+b.dataset.n===n));
-  document.getElementById('single-fields').style.display=n===1?'block':'none';
-  document.getElementById('combo-fields').style.display=n===1?'none':'block';
-  document.getElementById('selblock3').style.display=n===3?'block':'none';
+  umSub=n;
+  document.querySelectorAll('.selbtn').forEach(b=>b.classList.toggle('active',b.dataset.n===n));
+  document.getElementById('single-fields').style.display=n==='1'?'block':'none';
+  document.getElementById('combo-fields').style.display=n==='1'?'none':'block';
   render();
 }
-document.querySelectorAll('.selbtn').forEach(b=>b.addEventListener('click',()=>setMode(+b.dataset.n)));
+document.querySelectorAll('.selbtn').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.n)));
 document.querySelectorAll('.panel input').forEach(el=>{el.addEventListener('input',render);el.addEventListener('change',render);});
 document.querySelectorAll('.fbtn').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('.fbtn').forEach(x=>x.classList.remove('active'));b.classList.add('active');
-  const c=document.getElementById('creative');c.classList.remove('r45','r11','r916');c.classList.add(b.dataset.r);
-  fitContent();
+  const c=document.getElementById('creative');c.classList.remove('r45','r11','r916','r32');c.classList.add(b.dataset.r);
+  render();
 }));
+
+// UM JOGO: seleções da combinada (dinâmico, até 6)
+const MAX_SEL_UM=6;
+function comboSelHTML(s){s=s||{};const esc=v=>(v||'').replace(/"/g,'&quot;');return `<div class="selblock csel">
+        <div class="selhdr"><span>Seleção <label class="dia"><input type="checkbox" data-f="dia" ${s.dia?'checked':''}> 💎 destaque</label></span> <button type="button" class="smallbtn csx" style="flex:0 0 auto;padding:3px 9px">× remover</button></div>
+        <input data-f="market" placeholder="Mercado" value="${esc(s.market)}">
+        <input data-f="pick" placeholder="Seleção" value="${esc(s.pick)}" style="margin-top:6px">
+      </div>`;}
+function addSel(s){document.getElementById('combo-list').insertAdjacentHTML('beforeend',comboSelHTML(s));render();}
+document.getElementById('add-sel').addEventListener('click',()=>{if(document.querySelectorAll('#combo-list .csel').length>=MAX_SEL_UM)return;addSel();});
+document.getElementById('combo-list').addEventListener('input',render);
+document.getElementById('combo-list').addEventListener('change',render);
+document.getElementById('combo-list').addEventListener('click',e=>{if(e.target.classList.contains('csx')){if(document.querySelectorAll('#combo-list .csel').length<=1)return;e.target.closest('.csel').remove();render();}});
+
+// MODO: vários jogos
+const MAX_SEL_JOGO=6;
+function gselHTML(s){s=s||{};const esc=v=>(v||'').replace(/"/g,'&quot;');return `<div class="gsel">
+          <div class="gsel-hd">Seleção <button type="button" class="gsx" title="remover seleção">×</button></div>
+          <input data-f="market" placeholder="Mercado (ex.: Resultado Final)" value="${esc(s.market)}">
+          <input data-f="pick" placeholder="Seleção (ex.: Flamengo)" value="${esc(s.pick)}" style="margin-top:5px">
+        </div>`;}
+function gameBlockHTML(d){d=d||{};const esc=s=>(s||'').replace(/"/g,'&quot;');const sels=(d.sels&&d.sels.length?d.sels:[{}]);return `<div class="selblock game-block">
+        <div class="selhdr">Jogo <button type="button" class="smallbtn gx" style="flex:0 0 auto;padding:3px 9px">× remover jogo</button></div>
+        <div class="row2"><div style="flex:2"><input data-f="home" placeholder="Casa" value="${esc(d.home)}"></div><div><input data-f="hf" placeholder="auto" value="${esc(d.hf)}"></div></div>
+        <div class="row2" style="margin-top:6px"><div style="flex:2"><input data-f="away" placeholder="Visitante" value="${esc(d.away)}"></div><div><input data-f="af" placeholder="auto" value="${esc(d.af)}"></div></div>
+        <div class="gsels">${sels.map(gselHTML).join('')}</div>
+        <button type="button" class="smallbtn gsel-add" style="margin-top:6px">+ seleção (até ${MAX_SEL_JOGO})</button>
+      </div>`;}
+function addGame(d){document.getElementById('games-list').insertAdjacentHTML('beforeend',gameBlockHTML(d));render();}
+document.getElementById('add-game').addEventListener('click',()=>addGame());
+document.getElementById('games-list').addEventListener('input',render);
+document.getElementById('games-list').addEventListener('click',e=>{
+  const t=e.target;
+  if(t.classList.contains('gx')){if(document.querySelectorAll('#games-list .game-block').length<=1)return;t.closest('.game-block').remove();render();}
+  else if(t.classList.contains('gsel-add')){const sels=t.closest('.game-block').querySelector('.gsels');if(sels.querySelectorAll('.gsel').length>=MAX_SEL_JOGO)return;sels.insertAdjacentHTML('beforeend',gselHTML());render();}
+  else if(t.classList.contains('gsx')){const blk=t.closest('.game-block');if(blk.querySelectorAll('.gsel').length<=1)return;t.closest('.gsel').remove();render();}
+});
+function setBilheteMode(m){mode=m;document.querySelectorAll('.modebtn').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));document.getElementById('same-mode').style.display=m==='same'?'block':'none';document.getElementById('multi-mode').style.display=m==='multi'?'block':'none';render();}
+document.querySelectorAll('.modebtn').forEach(b=>b.addEventListener('click',()=>setBilheteMode(b.dataset.mode)));
+addGame({home:'Flamengo',away:'Palmeiras',sels:[{market:'Resultado Final',pick:'Flamengo'},{market:'Ambas Marcam',pick:'Sim'}]});
+addGame({home:'Real Madrid',away:'Barcelona',sels:[{market:'Resultado Final',pick:'Real Madrid'}]});
 
 // background
 const bglayer=document.getElementById('bglayer'),overlay=document.getElementById('overlay');
@@ -270,15 +396,18 @@ document.getElementById('bgremove').addEventListener('click',()=>{bglayer.style.
 // export
 const setStatus=(m,e)=>{const s=document.getElementById('status');s.textContent=m;s.className='status'+(e?' err':'');};
 function exportFix(doc){var s=doc.createElement('style');s.textContent='.odds-new{box-shadow:none!important}.chip.gold{box-shadow:none!important}.sel-dot{box-shadow:none!important}.slip-wrap{box-shadow:none!important}.odds{box-shadow:none!important}.teams .flag{box-shadow:0 0 0 1.5px rgba(255,255,255,.18)!important}.teams .flag.crest{box-shadow:none!important}';doc.head.appendChild(s);}
-async function renderCanvas(){if(typeof html2canvas==='undefined'||window.__h2cfail)throw new Error('lib');return await html2canvas(document.getElementById('creative'),{scale:3,useCORS:true,backgroundColor:null,logging:false,onclone:exportFix});}
-const fname=()=>`betdasorte_${norm(document.getElementById('f_home').value).replace(/\s+/g,'-')}-vs-${norm(document.getElementById('f_away').value).replace(/\s+/g,'-')}.png`;
+async function renderCanvas(){if(typeof html2canvas==='undefined'||window.__h2cfail)throw new Error('lib');try{if(document.fonts&&document.fonts.ready)await document.fonts.ready;}catch(e){}const big=await html2canvas(document.getElementById('creative'),{scale:3,useCORS:true,backgroundColor:null,logging:false,onclone:exportFix});if(curFmt()==='r32'){const out=document.createElement('canvas');out.width=450;out.height=300;const ctx=out.getContext('2d');ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(big,0,0,out.width,out.height);return out;}return big;}
+const fname=()=>{if(mode==='multi'){return `betdasorte_multipla-${document.querySelectorAll('#games-list .game-block').length}-jogos.png`;}return `betdasorte_${norm(document.getElementById('f_home').value).replace(/\s+/g,'-')}-vs-${norm(document.getElementById('f_away').value).replace(/\s+/g,'-')}.png`;};
 document.getElementById('download').addEventListener('click',async()=>{setStatus('Gerando…');try{const c=await renderCanvas();const u=c.toDataURL('image/png');const a=document.createElement('a');a.download=fname();a.href=u;document.body.appendChild(a);a.click();a.remove();setStatus('PNG gerado. Se nada baixou, use “Abrir imagem (salvar manual)”.');}catch(e){setStatus('Download bloqueado. Toque em “Abrir imagem (salvar manual)”.',true);}});
 document.getElementById('opentab').addEventListener('click',async()=>{setStatus('Gerando imagem…');try{const c=await renderCanvas();const u=c.toDataURL('image/png');const w=window.open('');if(w){w.document.write(`<title>${fname()}</title><body style="margin:0;background:#070c1d;display:flex;justify-content:center;padding:20px"><img style="max-width:100%" src="${u}"></body>`);setStatus('Imagem aberta em nova aba — toque e segure (ou botão direito) → Salvar imagem.');}else setStatus('Habilite pop-ups para abrir a imagem.',true);}catch(e){setStatus('Não foi possível renderizar. Tire um print da pré-visualização.',true);}});
 
 function applyBorder(){document.getElementById('creative').classList.toggle('bordered',document.getElementById('f_border').checked);}
 document.getElementById('f_border').addEventListener('change',applyBorder);
 applyBorder();
-setMode(3);
+addSel({market:'Marcador',pick:'Darwin Núñez - Marcar a qualquer momento'});
+addSel({market:'Resultado do 1º Tempo',pick:'Uruguai',dia:true});
+addSel({market:'Resultado Final',pick:'Uruguai'});
+setMode('combo');
 </script>
 </body>
 </html>
