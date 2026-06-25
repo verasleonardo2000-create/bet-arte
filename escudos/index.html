@@ -1,0 +1,752 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escudos — Bet dá Sorte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1430;color:#fff;font-family:Poppins,-apple-system,system-ui,sans-serif}
+.top{position:sticky;top:0;background:#0b1430f2;padding:18px 16px 12px;border-bottom:1px solid #1d2a4a;z-index:5}
+h1{margin:0 0 2px;font-size:20px}.sub{color:#8fa0c2;font-size:13px;margin-bottom:12px}.sub b{color:#f5c84b}
+#q{width:100%;max-width:520px;padding:11px 14px;border-radius:10px;border:1px solid #2a3a63;background:#0a1226;color:#fff;font:inherit;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;padding:16px;max-width:1100px;margin:0 auto}
+.card{background:#101c3d;border:1px solid #1d2a4a;border-radius:14px;padding:12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.card img{width:60px;height:60px;object-fit:contain}
+.nm{font-size:12px;color:#cdd5ea;font-weight:600;line-height:1.2;min-height:28px;display:flex;align-items:center}
+.btn{font-family:inherit;border:none;border-radius:8px;cursor:pointer;width:100%;padding:7px 8px;font-weight:700;font-size:12px}
+.btn.link{background:#f5c84b;color:#1a1205}
+.btn.code{background:#1a2747;color:#aab4d6;font-size:11px;font-weight:600}
+.btn.ok{background:#22c55e;color:#06210f}
+.empty{text-align:center;color:#8fa0c2;padding:40px;display:none}
+.foot{text-align:center;color:#5e6c90;font-size:11px;padding:20px}
+</style></head><body>
+<div class="top">
+  <h1>Escudos dos times — Bet dá Sorte</h1>
+  <div class="sub">Ache o time e clique em <b>copiar link</b> → cole no campo de imagem do time, no popup. 142 escudos.</div>
+  <input id="q" placeholder="🔎 Buscar time (ex.: flamengo, barça, psg, galo)..." autocomplete="off">
+</div>
+<div class="grid" id="grid">
+<div class="card" data-k="1-fc-heidenheim-1846 1 fc heidenheim 1846">
+      <img loading="lazy" src="../crests/1-fc-heidenheim-1846.png" alt="">
+      <div class="nm">1 Fc Heidenheim 1846</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/1-fc-heidenheim-1846.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'1-fc-heidenheim-1846','codigo')">cód: 1-fc-heidenheim-1846</button>
+    </div><div class="card" data-k="colonia fc koln 1 fc koln 1-fc-koln koln">
+      <img loading="lazy" src="../crests/1-fc-koln.png" alt="">
+      <div class="nm">1 Fc Koln</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/1-fc-koln.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'1-fc-koln','codigo')">cód: 1-fc-koln</button>
+    </div><div class="card" data-k="union berlin 1 fc union berlin 1-fc-union-berlin">
+      <img loading="lazy" src="../crests/1-fc-union-berlin.png" alt="">
+      <div class="nm">1 Fc Union Berlin</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/1-fc-union-berlin.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'1-fc-union-berlin','codigo')">cód: 1-fc-union-berlin</button>
+    </div><div class="card" data-k="1 fsv mainz 05 1-fsv-mainz-05">
+      <img loading="lazy" src="../crests/1-fsv-mainz-05.png" alt="">
+      <div class="nm">1 Fsv Mainz 05</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/1-fsv-mainz-05.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'1-fsv-mainz-05','codigo')">cód: 1-fsv-mainz-05</button>
+    </div><div class="card" data-k="abc">
+      <img loading="lazy" src="../crests/abc.png" alt="">
+      <div class="nm">Abc</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/abc.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'abc','codigo')">cód: abc</button>
+    </div><div class="card" data-k="ac milan ac-milan milan">
+      <img loading="lazy" src="../crests/ac-milan.png" alt="">
+      <div class="nm">Ac Milan</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/ac-milan.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'ac-milan','codigo')">cód: ac-milan</button>
+    </div><div class="card" data-k="acf-fiorentina fiorentina acf fiorentina">
+      <img loading="lazy" src="../crests/acf-fiorentina.png" alt="">
+      <div class="nm">Acf Fiorentina</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/acf-fiorentina.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'acf-fiorentina','codigo')">cód: acf-fiorentina</button>
+    </div><div class="card" data-k="afc-bournemouth bournemouth afc bournemouth">
+      <img loading="lazy" src="../crests/afc-bournemouth.png" alt="">
+      <div class="nm">Afc Bournemouth</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/afc-bournemouth.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'afc-bournemouth','codigo')">cód: afc-bournemouth</button>
+    </div><div class="card" data-k="aj auxerre aj-auxerre">
+      <img loading="lazy" src="../crests/aj-auxerre.png" alt="">
+      <div class="nm">Aj Auxerre</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/aj-auxerre.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'aj-auxerre','codigo')">cód: aj-auxerre</button>
+    </div><div class="card" data-k="amazonas">
+      <img loading="lazy" src="../crests/amazonas.png" alt="">
+      <div class="nm">Amazonas</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/amazonas.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'amazonas','codigo')">cód: amazonas</button>
+    </div><div class="card" data-k="america mg coelho america mineiro america-mineiro">
+      <img loading="lazy" src="../crests/america-mineiro.png" alt="">
+      <div class="nm">America Mineiro</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/america-mineiro.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'america-mineiro','codigo')">cód: america-mineiro</button>
+    </div><div class="card" data-k="angers sco angers-sco">
+      <img loading="lazy" src="../crests/angers-sco.png" alt="">
+      <div class="nm">Angers Sco</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/angers-sco.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'angers-sco','codigo')">cód: angers-sco</button>
+    </div><div class="card" data-k="arsenal-fc arsenal fc arsenal">
+      <img loading="lazy" src="../crests/arsenal-fc.png" alt="">
+      <div class="nm">Arsenal Fc</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/arsenal-fc.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'arsenal-fc','codigo')">cód: arsenal-fc</button>
+    </div><div class="card" data-k="as-monaco as monaco monaco">
+      <img loading="lazy" src="../crests/as-monaco.png" alt="">
+      <div class="nm">As Monaco</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/as-monaco.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'as-monaco','codigo')">cód: as-monaco</button>
+    </div><div class="card" data-k="roma as roma as-roma">
+      <img loading="lazy" src="../crests/as-roma.png" alt="">
+      <div class="nm">As Roma</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/as-roma.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'as-roma','codigo')">cód: as-roma</button>
+    </div><div class="card" data-k="aston-villa aston villa">
+      <img loading="lazy" src="../crests/aston-villa.png" alt="">
+      <div class="nm">Aston Villa</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/aston-villa.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'aston-villa','codigo')">cód: aston-villa</button>
+    </div><div class="card" data-k="atalanta atalanta bc atalanta-bc">
+      <img loading="lazy" src="../crests/atalanta-bc.png" alt="">
+      <div class="nm">Atalanta Bc</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/atalanta-bc.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'atalanta-bc','codigo')">cód: atalanta-bc</button>
+    </div><div class="card" data-k="bilbao athletic bilbao athletic-bilbao">
+      <img loading="lazy" src="../crests/athletic-bilbao.png" alt="">
+      <div class="nm">Athletic Bilbao</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/athletic-bilbao.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'athletic-bilbao','codigo')">cód: athletic-bilbao</button>
+    </div><div class="card" data-k="athletico paranaense cap athletico pr atletico pr furacao athletico-paranaense atletico paranaense">
+      <img loading="lazy" src="../crests/athletico-paranaense.png" alt="">
+      <div class="nm">Athletico Paranaense</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/athletico-paranaense.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'athletico-paranaense','codigo')">cód: athletico-paranaense</button>
+    </div><div class="card" data-k="atletico-de-madrid atletico de madrid atleti atletico madrid">
+      <img loading="lazy" src="../crests/atletico-de-madrid.png" alt="">
+      <div class="nm">Atletico De Madrid</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/atletico-de-madrid.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'atletico-de-madrid','codigo')">cód: atletico-de-madrid</button>
+    </div><div class="card" data-k="dragao atletico go atletico goianiense atletico-goianiense">
+      <img loading="lazy" src="../crests/atletico-goianiense.png" alt="">
+      <div class="nm">Atletico Goianiense</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/atletico-goianiense.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'atletico-goianiense','codigo')">cód: atletico-goianiense</button>
+    </div><div class="card" data-k="atletico mineiro atletico-mineiro galo cam atletico mg">
+      <img loading="lazy" src="../crests/atletico-mineiro.png" alt="">
+      <div class="nm">Atletico Mineiro</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/atletico-mineiro.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'atletico-mineiro','codigo')">cód: atletico-mineiro</button>
+    </div><div class="card" data-k="avai">
+      <img loading="lazy" src="../crests/avai.png" alt="">
+      <div class="nm">Avai</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/avai.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'avai','codigo')">cód: avai</button>
+    </div><div class="card" data-k="bahia">
+      <img loading="lazy" src="../crests/bahia.png" alt="">
+      <div class="nm">Bahia</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/bahia.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'bahia','codigo')">cód: bahia</button>
+    </div><div class="card" data-k="bayer 04 leverkusen bayer leverkusen bayer-04-leverkusen leverkusen">
+      <img loading="lazy" src="../crests/bayer-04-leverkusen.png" alt="">
+      <div class="nm">Bayer 04 Leverkusen</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/bayer-04-leverkusen.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'bayer-04-leverkusen','codigo')">cód: bayer-04-leverkusen</button>
+    </div><div class="card" data-k="bayern munich bayern bayern munchen bayern munique bayern-munich bayern de munique">
+      <img loading="lazy" src="../crests/bayern-munich.png" alt="">
+      <div class="nm">Bayern De Munique</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/bayern-munich.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'bayern-munich','codigo')">cód: bayern-munich</button>
+    </div><div class="card" data-k="bologna fc 1909 bologna-fc-1909">
+      <img loading="lazy" src="../crests/bologna-fc-1909.png" alt="">
+      <div class="nm">Bologna Fc 1909</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/bologna-fc-1909.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'bologna-fc-1909','codigo')">cód: bologna-fc-1909</button>
+    </div><div class="card" data-k="bvb dortmund borussia-dortmund borussia dortmund">
+      <img loading="lazy" src="../crests/borussia-dortmund.png" alt="">
+      <div class="nm">Borussia Dortmund</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/borussia-dortmund.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'borussia-dortmund','codigo')">cód: borussia-dortmund</button>
+    </div><div class="card" data-k="borussia-monchengladbach borussia monchengladbach monchengladbach gladbach">
+      <img loading="lazy" src="../crests/borussia-monchengladbach.png" alt="">
+      <div class="nm">Borussia Monchengladbach</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/borussia-monchengladbach.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'borussia-monchengladbach','codigo')">cód: borussia-monchengladbach</button>
+    </div><div class="card" data-k="botafogo botafogo rj fogao">
+      <img loading="lazy" src="../crests/botafogo.png" alt="">
+      <div class="nm">Botafogo Rj</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/botafogo.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'botafogo','codigo')">cód: botafogo</button>
+    </div><div class="card" data-k="brentford brentford-fc brentford fc">
+      <img loading="lazy" src="../crests/brentford-fc.png" alt="">
+      <div class="nm">Brentford Fc</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/brentford-fc.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'brentford-fc','codigo')">cód: brentford-fc</button>
+    </div><div class="card" data-k="brighton hove albion brighton brighton-hove-albion">
+      <img loading="lazy" src="../crests/brighton-hove-albion.png" alt="">
+      <div class="nm">Brighton Hove Albion</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/brighton-hove-albion.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'brighton-hove-albion','codigo')">cód: brighton-hove-albion</button>
+    </div><div class="card" data-k="brusque">
+      <img loading="lazy" src="../crests/brusque.png" alt="">
+      <div class="nm">Brusque</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/brusque.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'brusque','codigo')">cód: brusque</button>
+    </div><div class="card" data-k="burnley fc burnley burnley-fc">
+      <img loading="lazy" src="../crests/burnley-fc.png" alt="">
+      <div class="nm">Burnley Fc</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/burnley-fc.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'burnley-fc','codigo')">cód: burnley-fc</button>
+    </div><div class="card" data-k="osasuna ca osasuna ca-osasuna">
+      <img loading="lazy" src="../crests/ca-osasuna.png" alt="">
+      <div class="nm">Ca Osasuna</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/ca-osasuna.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'ca-osasuna','codigo')">cód: ca-osasuna</button>
+    </div><div class="card" data-k="cagliari-calcio cagliari calcio">
+      <img loading="lazy" src="../crests/cagliari-calcio.png" alt="">
+      <div class="nm">Cagliari Calcio</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/cagliari-calcio.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'cagliari-calcio','codigo')">cód: cagliari-calcio</button>
+    </div><div class="card" data-k="ceara vozao">
+      <img loading="lazy" src="../crests/ceara.png" alt="">
+      <div class="nm">Ceara</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/ceara.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'ceara','codigo')">cód: ceara</button>
+    </div><div class="card" data-k="celta celta de vigo celta-de-vigo celta vigo">
+      <img loading="lazy" src="../crests/celta-de-vigo.png" alt="">
+      <div class="nm">Celta De Vigo</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/celta-de-vigo.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'celta-de-vigo','codigo')">cód: celta-de-vigo</button>
+    </div><div class="card" data-k="chapecoense">
+      <img loading="lazy" src="../crests/chapecoense.png" alt="">
+      <div class="nm">Chapecoense</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/chapecoense.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'chapecoense','codigo')">cód: chapecoense</button>
+    </div><div class="card" data-k="chelsea fc chelsea chelsea-fc">
+      <img loading="lazy" src="../crests/chelsea-fc.png" alt="">
+      <div class="nm">Chelsea Fc</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/chelsea-fc.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'chelsea-fc','codigo')">cód: chelsea-fc</button>
+    </div><div class="card" data-k="como 1907 como-1907">
+      <img loading="lazy" src="../crests/como-1907.png" alt="">
+      <div class="nm">Como 1907</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/como-1907.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'como-1907','codigo')">cód: como-1907</button>
+    </div><div class="card" data-k="corinthians timao">
+      <img loading="lazy" src="../crests/corinthians.png" alt="">
+      <div class="nm">Corinthians</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/corinthians.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'corinthians','codigo')">cód: corinthians</button>
+    </div><div class="card" data-k="coritiba">
+      <img loading="lazy" src="../crests/coritiba.png" alt="">
+      <div class="nm">Coritiba</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/coritiba.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'coritiba','codigo')">cód: coritiba</button>
+    </div><div class="card" data-k="crb">
+      <img loading="lazy" src="../crests/crb.png" alt="">
+      <div class="nm">Crb</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/crb.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'crb','codigo')">cód: crb</button>
+    </div><div class="card" data-k="criciuma">
+      <img loading="lazy" src="../crests/criciuma.png" alt="">
+      <div class="nm">Criciuma</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/criciuma.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'criciuma','codigo')">cód: criciuma</button>
+    </div><div class="card" data-k="raposa cruzeiro">
+      <img loading="lazy" src="../crests/cruzeiro.png" alt="">
+      <div class="nm">Cruzeiro</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/cruzeiro.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'cruzeiro','codigo')">cód: cruzeiro</button>
+    </div><div class="card" data-k="crystal-palace crystal palace">
+      <img loading="lazy" src="../crests/crystal-palace.png" alt="">
+      <div class="nm">Crystal Palace</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/crystal-palace.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'crystal-palace','codigo')">cód: crystal-palace</button>
+    </div><div class="card" data-k="csa">
+      <img loading="lazy" src="../crests/csa.png" alt="">
+      <div class="nm">Csa</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/csa.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'csa','codigo')">cód: csa</button>
+    </div><div class="card" data-k="cuiaba">
+      <img loading="lazy" src="../crests/cuiaba.png" alt="">
+      <div class="nm">Cuiaba</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/cuiaba.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'cuiaba','codigo')">cód: cuiaba</button>
+    </div><div class="card" data-k="alaves deportivo-alaves deportivo alaves">
+      <img loading="lazy" src="../crests/deportivo-alaves.png" alt="">
+      <div class="nm">Deportivo Alaves</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/deportivo-alaves.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'deportivo-alaves','codigo')">cód: deportivo-alaves</button>
+    </div><div class="card" data-k="eintracht-frankfurt eintracht frankfurt frankfurt">
+      <img loading="lazy" src="../crests/eintracht-frankfurt.png" alt="">
+      <div class="nm">Eintracht Frankfurt</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/eintracht-frankfurt.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'eintracht-frankfurt','codigo')">cód: eintracht-frankfurt</button>
+    </div><div class="card" data-k="elche cf elche elche-cf">
+      <img loading="lazy" src="../crests/elche-cf.png" alt="">
+      <div class="nm">Elche Cf</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/elche-cf.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'elche-cf','codigo')">cód: elche-cf</button>
+    </div><div class="card" data-k="everton everton-fc everton fc">
+      <img loading="lazy" src="../crests/everton-fc.png" alt="">
+      <div class="nm">Everton Fc</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/everton-fc.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'everton-fc','codigo')">cód: everton-fc</button>
+    </div><div class="card" data-k="fc-augsburg fc augsburg">
+      <img loading="lazy" src="../crests/fc-augsburg.png" alt="">
+      <div class="nm">Fc Augsburg</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/fc-augsburg.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'fc-augsburg','codigo')">cód: fc-augsburg</button>
+    </div><div class="card" data-k="barcelona fc barcelona fc-barcelona barca">
+      <img loading="lazy" src="../crests/fc-barcelona.png" alt="">
+      <div class="nm">Fc Barcelona</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/fc-barcelona.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'fc-barcelona','codigo')">cód: fc-barcelona</button>
+    </div><div class="card" data-k="fc lorient fc-lorient">
+      <img loading="lazy" src="../crests/fc-lorient.png" alt="">
+      <div class="nm">Fc Lorient</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/fc-lorient.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'fc-lorient','codigo')">cód: fc-lorient</button>
+    </div><div class="card" data-k="fc-metz fc metz">
+      <img loading="lazy" src="../crests/fc-metz.png" alt="">
+      <div class="nm">Fc Metz</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/fc-metz.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'fc-metz','codigo')">cód: fc-metz</button>
+    </div><div class="card" data-k="nantes fc nantes fc-nantes">
+      <img loading="lazy" src="../crests/fc-nantes.png" alt="">
+      <div class="nm">Fc Nantes</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/fc-nantes.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'fc-nantes','codigo')">cód: fc-nantes</button>
+    </div><div class="card" data-k="fc st pauli fc-st-pauli">
+      <img loading="lazy" src="../crests/fc-st-pauli.png" alt="">
+      <div class="nm">Fc St Pauli</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/fc-st-pauli.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'fc-st-pauli','codigo')">cód: fc-st-pauli</button>
+    </div><div class="card" data-k="fc-toulouse fc toulouse">
+      <img loading="lazy" src="../crests/fc-toulouse.png" alt="">
+      <div class="nm">Fc Toulouse</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/fc-toulouse.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'fc-toulouse','codigo')">cód: fc-toulouse</button>
+    </div><div class="card" data-k="figueirense">
+      <img loading="lazy" src="../crests/figueirense.png" alt="">
+      <div class="nm">Figueirense</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/figueirense.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'figueirense','codigo')">cód: figueirense</button>
+    </div><div class="card" data-k="fla flamengo mengao">
+      <img loading="lazy" src="../crests/flamengo.png" alt="">
+      <div class="nm">Flamengo</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/flamengo.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'flamengo','codigo')">cód: flamengo</button>
+    </div><div class="card" data-k="fluminense flu">
+      <img loading="lazy" src="../crests/fluminense.png" alt="">
+      <div class="nm">Fluminense</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/fluminense.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'fluminense','codigo')">cód: fluminense</button>
+    </div><div class="card" data-k="leao do pici fortaleza">
+      <img loading="lazy" src="../crests/fortaleza.png" alt="">
+      <div class="nm">Leao Do Pici</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/fortaleza.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'fortaleza','codigo')">cód: fortaleza</button>
+    </div><div class="card" data-k="fulham fc fulham-fc fulham">
+      <img loading="lazy" src="../crests/fulham-fc.png" alt="">
+      <div class="nm">Fulham Fc</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/fulham-fc.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'fulham-fc','codigo')">cód: fulham-fc</button>
+    </div><div class="card" data-k="genoa cfc genoa-cfc">
+      <img loading="lazy" src="../crests/genoa-cfc.png" alt="">
+      <div class="nm">Genoa Cfc</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/genoa-cfc.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'genoa-cfc','codigo')">cód: genoa-cfc</button>
+    </div><div class="card" data-k="getafe getafe cf getafe-cf">
+      <img loading="lazy" src="../crests/getafe-cf.png" alt="">
+      <div class="nm">Getafe Cf</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/getafe-cf.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'getafe-cf','codigo')">cód: getafe-cf</button>
+    </div><div class="card" data-k="girona-fc girona girona fc">
+      <img loading="lazy" src="../crests/girona-fc.png" alt="">
+      <div class="nm">Girona Fc</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/girona-fc.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'girona-fc','codigo')">cód: girona-fc</button>
+    </div><div class="card" data-k="goias">
+      <img loading="lazy" src="../crests/goias.png" alt="">
+      <div class="nm">Goias</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/goias.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'goias','codigo')">cód: goias</button>
+    </div><div class="card" data-k="gremio imortal">
+      <img loading="lazy" src="../crests/gremio.png" alt="">
+      <div class="nm">Imortal</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/gremio.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'gremio','codigo')">cód: gremio</button>
+    </div><div class="card" data-k="guarani">
+      <img loading="lazy" src="../crests/guarani.png" alt="">
+      <div class="nm">Guarani</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/guarani.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'guarani','codigo')">cód: guarani</button>
+    </div><div class="card" data-k="hamburg hamburger-sv hamburgo hamburger sv">
+      <img loading="lazy" src="../crests/hamburger-sv.png" alt="">
+      <div class="nm">Hamburger Sv</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/hamburger-sv.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'hamburger-sv','codigo')">cód: hamburger-sv</button>
+    </div><div class="card" data-k="hellas-verona hellas verona">
+      <img loading="lazy" src="../crests/hellas-verona.png" alt="">
+      <div class="nm">Hellas Verona</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/hellas-verona.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'hellas-verona','codigo')">cód: hellas-verona</button>
+    </div><div class="card" data-k="inter de milao inter internazionale inter milao inter milan inter-milan">
+      <img loading="lazy" src="../crests/inter-milan.png" alt="">
+      <div class="nm">Inter De Milao</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/inter-milan.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'inter-milan','codigo')">cód: inter-milan</button>
+    </div><div class="card" data-k="colorado internacional inter de porto alegre">
+      <img loading="lazy" src="../crests/internacional.png" alt="">
+      <div class="nm">Inter De Porto Alegre</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/internacional.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'internacional','codigo')">cód: internacional</button>
+    </div><div class="card" data-k="ituano">
+      <img loading="lazy" src="../crests/ituano.png" alt="">
+      <div class="nm">Ituano</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/ituano.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'ituano','codigo')">cód: ituano</button>
+    </div><div class="card" data-k="juventude">
+      <img loading="lazy" src="../crests/juventude.png" alt="">
+      <div class="nm">Juventude</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/juventude.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'juventude','codigo')">cód: juventude</button>
+    </div><div class="card" data-k="juventus fc juve juventus juventus-fc">
+      <img loading="lazy" src="../crests/juventus-fc.png" alt="">
+      <div class="nm">Juventus Fc</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/juventus-fc.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'juventus-fc','codigo')">cód: juventus-fc</button>
+    </div><div class="card" data-k="le havre ac le-havre-ac">
+      <img loading="lazy" src="../crests/le-havre-ac.png" alt="">
+      <div class="nm">Le Havre Ac</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/le-havre-ac.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'le-havre-ac','codigo')">cód: le-havre-ac</button>
+    </div><div class="card" data-k="leeds-united leeds leeds united">
+      <img loading="lazy" src="../crests/leeds-united.png" alt="">
+      <div class="nm">Leeds United</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/leeds-united.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'leeds-united','codigo')">cód: leeds-united</button>
+    </div><div class="card" data-k="levante levante ud levante-ud">
+      <img loading="lazy" src="../crests/levante-ud.png" alt="">
+      <div class="nm">Levante Ud</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/levante-ud.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'levante-ud','codigo')">cód: levante-ud</button>
+    </div><div class="card" data-k="liverpool fc liverpool liverpool-fc">
+      <img loading="lazy" src="../crests/liverpool-fc.png" alt="">
+      <div class="nm">Liverpool Fc</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/liverpool-fc.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'liverpool-fc','codigo')">cód: liverpool-fc</button>
+    </div><div class="card" data-k="losc-lille losc lille lille">
+      <img loading="lazy" src="../crests/losc-lille.png" alt="">
+      <div class="nm">Losc Lille</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/losc-lille.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'losc-lille','codigo')">cód: losc-lille</button>
+    </div><div class="card" data-k="man city city manchester-city manchester city">
+      <img loading="lazy" src="../crests/manchester-city.png" alt="">
+      <div class="nm">Manchester City</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/manchester-city.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'manchester-city','codigo')">cód: manchester-city</button>
+    </div><div class="card" data-k="manchester-united manchester united man utd man united">
+      <img loading="lazy" src="../crests/manchester-united.png" alt="">
+      <div class="nm">Manchester United</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/manchester-united.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'manchester-united','codigo')">cód: manchester-united</button>
+    </div><div class="card" data-k="mirassol">
+      <img loading="lazy" src="../crests/mirassol.png" alt="">
+      <div class="nm">Mirassol</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/mirassol.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'mirassol','codigo')">cód: mirassol</button>
+    </div><div class="card" data-k="nautico">
+      <img loading="lazy" src="../crests/nautico.png" alt="">
+      <div class="nm">Nautico</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/nautico.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'nautico','codigo')">cód: nautico</button>
+    </div><div class="card" data-k="newcastle united newcastle newcastle-united">
+      <img loading="lazy" src="../crests/newcastle-united.png" alt="">
+      <div class="nm">Newcastle United</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/newcastle-united.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'newcastle-united','codigo')">cód: newcastle-united</button>
+    </div><div class="card" data-k="nottingham forest nottingham forest nottingham-forest">
+      <img loading="lazy" src="../crests/nottingham-forest.png" alt="">
+      <div class="nm">Nottingham Forest</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/nottingham-forest.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'nottingham-forest','codigo')">cód: nottingham-forest</button>
+    </div><div class="card" data-k="novorizontino">
+      <img loading="lazy" src="../crests/novorizontino.png" alt="">
+      <div class="nm">Novorizontino</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/novorizontino.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'novorizontino','codigo')">cód: novorizontino</button>
+    </div><div class="card" data-k="ogc nice nice ogc-nice">
+      <img loading="lazy" src="../crests/ogc-nice.png" alt="">
+      <div class="nm">Ogc Nice</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/ogc-nice.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'ogc-nice','codigo')">cód: ogc-nice</button>
+    </div><div class="card" data-k="olympique-lyon lyon olympique lyon olympique lyonnais">
+      <img loading="lazy" src="../crests/olympique-lyon.png" alt="">
+      <div class="nm">Olympique Lyonnais</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/olympique-lyon.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'olympique-lyon','codigo')">cód: olympique-lyon</button>
+    </div><div class="card" data-k="marseille olympique-marseille olympique de marseille olympique marseille">
+      <img loading="lazy" src="../crests/olympique-marseille.png" alt="">
+      <div class="nm">Olympique De Marseille</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/olympique-marseille.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'olympique-marseille','codigo')">cód: olympique-marseille</button>
+    </div><div class="card" data-k="operario ferroviario operario pr operario">
+      <img loading="lazy" src="../crests/operario.png" alt="">
+      <div class="nm">Operario Ferroviario</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/operario.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'operario','codigo')">cód: operario</button>
+    </div><div class="card" data-k="verdao palmeiras">
+      <img loading="lazy" src="../crests/palmeiras.png" alt="">
+      <div class="nm">Palmeiras</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/palmeiras.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'palmeiras','codigo')">cód: palmeiras</button>
+    </div><div class="card" data-k="paris fc paris-fc">
+      <img loading="lazy" src="../crests/paris-fc.png" alt="">
+      <div class="nm">Paris Fc</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/paris-fc.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'paris-fc','codigo')">cód: paris-fc</button>
+    </div><div class="card" data-k="psg paris sg paris-saint-germain paris saint germain">
+      <img loading="lazy" src="../crests/paris-saint-germain.png" alt="">
+      <div class="nm">Paris Saint Germain</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/paris-saint-germain.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'paris-saint-germain','codigo')">cód: paris-saint-germain</button>
+    </div><div class="card" data-k="parma calcio 1913 parma-calcio-1913">
+      <img loading="lazy" src="../crests/parma-calcio-1913.png" alt="">
+      <div class="nm">Parma Calcio 1913</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/parma-calcio-1913.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'parma-calcio-1913','codigo')">cód: parma-calcio-1913</button>
+    </div><div class="card" data-k="paysandu">
+      <img loading="lazy" src="../crests/paysandu.png" alt="">
+      <div class="nm">Paysandu</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/paysandu.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'paysandu','codigo')">cód: paysandu</button>
+    </div><div class="card" data-k="pisa sporting club pisa-sporting-club">
+      <img loading="lazy" src="../crests/pisa-sporting-club.png" alt="">
+      <div class="nm">Pisa Sporting Club</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/pisa-sporting-club.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'pisa-sporting-club','codigo')">cód: pisa-sporting-club</button>
+    </div><div class="card" data-k="ponte-preta ponte preta">
+      <img loading="lazy" src="../crests/ponte-preta.png" alt="">
+      <div class="nm">Ponte Preta</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/ponte-preta.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'ponte-preta','codigo')">cód: ponte-preta</button>
+    </div><div class="card" data-k="rayo rayo-vallecano rayo vallecano">
+      <img loading="lazy" src="../crests/rayo-vallecano.png" alt="">
+      <div class="nm">Rayo Vallecano</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/rayo-vallecano.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'rayo-vallecano','codigo')">cód: rayo-vallecano</button>
+    </div><div class="card" data-k="rb leipzig rb-leipzig leipzig">
+      <img loading="lazy" src="../crests/rb-leipzig.png" alt="">
+      <div class="nm">Rb Leipzig</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/rb-leipzig.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'rb-leipzig','codigo')">cód: rb-leipzig</button>
+    </div><div class="card" data-k="rc lens rc-lens lens">
+      <img loading="lazy" src="../crests/rc-lens.png" alt="">
+      <div class="nm">Rc Lens</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/rc-lens.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'rc-lens','codigo')">cód: rc-lens</button>
+    </div><div class="card" data-k="rc-strasbourg-alsace rc strasbourg alsace strasbourg estrasburgo">
+      <img loading="lazy" src="../crests/rc-strasbourg-alsace.png" alt="">
+      <div class="nm">Rc Strasbourg Alsace</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/rc-strasbourg-alsace.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'rc-strasbourg-alsace','codigo')">cód: rc-strasbourg-alsace</button>
+    </div><div class="card" data-k="espanyol rcd espanyol barcelona rcd-espanyol-barcelona">
+      <img loading="lazy" src="../crests/rcd-espanyol-barcelona.png" alt="">
+      <div class="nm">Rcd Espanyol Barcelona</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/rcd-espanyol-barcelona.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'rcd-espanyol-barcelona','codigo')">cód: rcd-espanyol-barcelona</button>
+    </div><div class="card" data-k="rcd mallorca mallorca rcd-mallorca">
+      <img loading="lazy" src="../crests/rcd-mallorca.png" alt="">
+      <div class="nm">Rcd Mallorca</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/rcd-mallorca.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'rcd-mallorca','codigo')">cód: rcd-mallorca</button>
+    </div><div class="card" data-k="real betis betis real-betis-balompie real betis balompie">
+      <img loading="lazy" src="../crests/real-betis-balompie.png" alt="">
+      <div class="nm">Real Betis Balompie</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/real-betis-balompie.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'real-betis-balompie','codigo')">cód: real-betis-balompie</button>
+    </div><div class="card" data-k="real-madrid real madrid real madrid cf">
+      <img loading="lazy" src="../crests/real-madrid.png" alt="">
+      <div class="nm">Real Madrid Cf</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/real-madrid.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'real-madrid','codigo')">cód: real-madrid</button>
+    </div><div class="card" data-k="real oviedo real-oviedo oviedo">
+      <img loading="lazy" src="../crests/real-oviedo.png" alt="">
+      <div class="nm">Real Oviedo</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/real-oviedo.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'real-oviedo','codigo')">cód: real-oviedo</button>
+    </div><div class="card" data-k="real-sociedad real sociedad">
+      <img loading="lazy" src="../crests/real-sociedad.png" alt="">
+      <div class="nm">Real Sociedad</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/real-sociedad.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'real-sociedad','codigo')">cód: real-sociedad</button>
+    </div><div class="card" data-k="red bull bragantino massa bruta red-bull-bragantino rb bragantino bragantino">
+      <img loading="lazy" src="../crests/red-bull-bragantino.png" alt="">
+      <div class="nm">Red Bull Bragantino</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/red-bull-bragantino.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'red-bull-bragantino','codigo')">cód: red-bull-bragantino</button>
+    </div><div class="card" data-k="remo">
+      <img loading="lazy" src="../crests/remo.png" alt="">
+      <div class="nm">Remo</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/remo.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'remo','codigo')">cód: remo</button>
+    </div><div class="card" data-k="santa-cruz santa cruz">
+      <img loading="lazy" src="../crests/santa-cruz.png" alt="">
+      <div class="nm">Santa Cruz</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/santa-cruz.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'santa-cruz','codigo')">cód: santa-cruz</button>
+    </div><div class="card" data-k="peixe santos">
+      <img loading="lazy" src="../crests/santos.png" alt="">
+      <div class="nm">Santos</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/santos.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'santos','codigo')">cód: santos</button>
+    </div><div class="card" data-k="sao-paulo spfc sao paulo tricolor paulista">
+      <img loading="lazy" src="../crests/sao-paulo.png" alt="">
+      <div class="nm">Tricolor Paulista</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/sao-paulo.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'sao-paulo','codigo')">cód: sao-paulo</button>
+    </div><div class="card" data-k="freiburg sc freiburg sc-freiburg">
+      <img loading="lazy" src="../crests/sc-freiburg.png" alt="">
+      <div class="nm">Sc Freiburg</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/sc-freiburg.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'sc-freiburg','codigo')">cód: sc-freiburg</button>
+    </div><div class="card" data-k="sevilla fc sevilla-fc sevilla">
+      <img loading="lazy" src="../crests/sevilla-fc.png" alt="">
+      <div class="nm">Sevilla Fc</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/sevilla-fc.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'sevilla-fc','codigo')">cód: sevilla-fc</button>
+    </div><div class="card" data-k="sport sport-recife leao da ilha sport recife">
+      <img loading="lazy" src="../crests/sport-recife.png" alt="">
+      <div class="nm">Sport Recife</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/sport-recife.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'sport-recife','codigo')">cód: sport-recife</button>
+    </div><div class="card" data-k="ss-lazio lazio ss lazio">
+      <img loading="lazy" src="../crests/ss-lazio.png" alt="">
+      <div class="nm">Ss Lazio</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/ss-lazio.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'ss-lazio','codigo')">cód: ss-lazio</button>
+    </div><div class="card" data-k="napoli ssc-napoli ssc napoli">
+      <img loading="lazy" src="../crests/ssc-napoli.png" alt="">
+      <div class="nm">Ssc Napoli</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/ssc-napoli.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'ssc-napoli','codigo')">cód: ssc-napoli</button>
+    </div><div class="card" data-k="stade brestois 29 stade-brestois-29">
+      <img loading="lazy" src="../crests/stade-brestois-29.png" alt="">
+      <div class="nm">Stade Brestois 29</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/stade-brestois-29.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'stade-brestois-29','codigo')">cód: stade-brestois-29</button>
+    </div><div class="card" data-k="stade-rennais-fc stade rennais fc rennes">
+      <img loading="lazy" src="../crests/stade-rennais-fc.png" alt="">
+      <div class="nm">Stade Rennais Fc</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/stade-rennais-fc.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'stade-rennais-fc','codigo')">cód: stade-rennais-fc</button>
+    </div><div class="card" data-k="sunderland-afc sunderland sunderland afc">
+      <img loading="lazy" src="../crests/sunderland-afc.png" alt="">
+      <div class="nm">Sunderland Afc</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/sunderland-afc.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'sunderland-afc','codigo')">cód: sunderland-afc</button>
+    </div><div class="card" data-k="bremen werder bremen sv-werder-bremen sv werder bremen">
+      <img loading="lazy" src="../crests/sv-werder-bremen.png" alt="">
+      <div class="nm">Sv Werder Bremen</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/sv-werder-bremen.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'sv-werder-bremen','codigo')">cód: sv-werder-bremen</button>
+    </div><div class="card" data-k="torino torino-fc torino fc">
+      <img loading="lazy" src="../crests/torino-fc.png" alt="">
+      <div class="nm">Torino Fc</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/torino-fc.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'torino-fc','codigo')">cód: torino-fc</button>
+    </div><div class="card" data-k="spurs tottenham hotspur tottenham tottenham-hotspur">
+      <img loading="lazy" src="../crests/tottenham-hotspur.png" alt="">
+      <div class="nm">Tottenham Hotspur</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/tottenham-hotspur.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'tottenham-hotspur','codigo')">cód: tottenham-hotspur</button>
+    </div><div class="card" data-k="tsg 1899 hoffenheim tsg-1899-hoffenheim">
+      <img loading="lazy" src="../crests/tsg-1899-hoffenheim.png" alt="">
+      <div class="nm">Tsg 1899 Hoffenheim</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/tsg-1899-hoffenheim.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'tsg-1899-hoffenheim','codigo')">cód: tsg-1899-hoffenheim</button>
+    </div><div class="card" data-k="udinese calcio udinese-calcio udinese">
+      <img loading="lazy" src="../crests/udinese-calcio.png" alt="">
+      <div class="nm">Udinese Calcio</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/udinese-calcio.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'udinese-calcio','codigo')">cód: udinese-calcio</button>
+    </div><div class="card" data-k="us cremonese us-cremonese">
+      <img loading="lazy" src="../crests/us-cremonese.png" alt="">
+      <div class="nm">Us Cremonese</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/us-cremonese.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'us-cremonese','codigo')">cód: us-cremonese</button>
+    </div><div class="card" data-k="us-lecce us lecce">
+      <img loading="lazy" src="../crests/us-lecce.png" alt="">
+      <div class="nm">Us Lecce</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/us-lecce.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'us-lecce','codigo')">cód: us-lecce</button>
+    </div><div class="card" data-k="us sassuolo us-sassuolo">
+      <img loading="lazy" src="../crests/us-sassuolo.png" alt="">
+      <div class="nm">Us Sassuolo</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/us-sassuolo.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'us-sassuolo','codigo')">cód: us-sassuolo</button>
+    </div><div class="card" data-k="valencia-cf valencia cf valencia">
+      <img loading="lazy" src="../crests/valencia-cf.png" alt="">
+      <div class="nm">Valencia Cf</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/valencia-cf.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'valencia-cf','codigo')">cód: valencia-cf</button>
+    </div><div class="card" data-k="gigante da colina vasco da gama vasco vasco-da-gama">
+      <img loading="lazy" src="../crests/vasco-da-gama.png" alt="">
+      <div class="nm">Gigante Da Colina</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/vasco-da-gama.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'vasco-da-gama','codigo')">cód: vasco-da-gama</button>
+    </div><div class="card" data-k="vfb-stuttgart stuttgart vfb stuttgart">
+      <img loading="lazy" src="../crests/vfb-stuttgart.png" alt="">
+      <div class="nm">Vfb Stuttgart</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/vfb-stuttgart.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'vfb-stuttgart','codigo')">cód: vfb-stuttgart</button>
+    </div><div class="card" data-k="wolfsburg vfl-wolfsburg vfl wolfsburg">
+      <img loading="lazy" src="../crests/vfl-wolfsburg.png" alt="">
+      <div class="nm">Vfl Wolfsburg</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/vfl-wolfsburg.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'vfl-wolfsburg','codigo')">cód: vfl-wolfsburg</button>
+    </div><div class="card" data-k="vila nova go vila-nova vila nova">
+      <img loading="lazy" src="../crests/vila-nova.png" alt="">
+      <div class="nm">Vila Nova Go</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/vila-nova.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'vila-nova','codigo')">cód: vila-nova</button>
+    </div><div class="card" data-k="villarreal-cf villarreal cf villarreal">
+      <img loading="lazy" src="../crests/villarreal-cf.png" alt="">
+      <div class="nm">Villarreal Cf</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/villarreal-cf.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'villarreal-cf','codigo')">cód: villarreal-cf</button>
+    </div><div class="card" data-k="vitoria leao da barra">
+      <img loading="lazy" src="../crests/vitoria.png" alt="">
+      <div class="nm">Leao Da Barra</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/vitoria.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'vitoria','codigo')">cód: vitoria</button>
+    </div><div class="card" data-k="volta redonda volta-redonda">
+      <img loading="lazy" src="../crests/volta-redonda.png" alt="">
+      <div class="nm">Volta Redonda</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/volta-redonda.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'volta-redonda','codigo')">cód: volta-redonda</button>
+    </div><div class="card" data-k="west ham united west ham west-ham-united">
+      <img loading="lazy" src="../crests/west-ham-united.png" alt="">
+      <div class="nm">West Ham United</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/west-ham-united.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'west-ham-united','codigo')">cód: west-ham-united</button>
+    </div><div class="card" data-k="wolves wolverhampton-wanderers wolverhampton wolverhampton wanderers">
+      <img loading="lazy" src="../crests/wolverhampton-wanderers.png" alt="">
+      <div class="nm">Wolverhampton Wanderers</div>
+      <button class="btn link" onclick="cp(this,'https://verasleonardo2000-create.github.io/bet-arte/crests/wolverhampton-wanderers.png','link')">copiar link</button>
+      <button class="btn code" onclick="cp(this,'wolverhampton-wanderers','codigo')">cód: wolverhampton-wanderers</button>
+    </div>
+</div>
+<div class="empty" id="empty">Nenhum time encontrado. Tente outro nome.</div>
+<div class="foot">Bet dá Sorte · catálogo de escudos para popups e criativos</div>
+<script>
+function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function cp(btn,val,kind){navigator.clipboard.writeText(val).then(function(){var t=btn.textContent;btn.textContent=(kind==='link'?'link copiado ✓':'código copiado ✓');btn.classList.add('ok');setTimeout(function(){btn.textContent=t;btn.classList.remove('ok')},1100)})}
+var cards=[].slice.call(document.querySelectorAll('.card'));
+document.getElementById('q').addEventListener('input',function(e){
+  var v=norm(e.target.value).trim();var shown=0;
+  cards.forEach(function(c){var hit=!v||norm(c.dataset.k).indexOf(v)>-1;c.style.display=hit?'':'none';if(hit)shown++});
+  document.getElementById('empty').style.display=shown?'none':'block';
+});
+</script></body></html>
