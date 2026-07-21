@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bet dá Sorte — Gerador de Faixas de Depósito</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" onerror="window.__h2cfail=1"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-out:#0f1e47;      /* fundo externo do card */
+    --navy-row:#1c3672;      /* faixa normal (mais clara = + contraste) */
+    --navy-badge:#33477a;    /* pílula do badge (faixa normal) */
+    --gold:#f4c33d;          /* dourado (valor / faixa destaque) */
+    --white:#ffffff;
+    --navy-dark:#122152;     /* texto/pílula na faixa destaque */
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased;}
+  body{font-family:'Inter','Segoe UI',-apple-system,Roboto,Arial,sans-serif;background:#070c1d;color:#e8ecf5;
+    min-height:100vh;display:flex;gap:28px;padding:28px;align-items:flex-start;justify-content:center;flex-wrap:wrap;}
+
+  /* ---- painel de controle ---- */
+  .panel{width:360px;background:#101a36;border:1px solid #1f2c4d;border-radius:16px;padding:20px;position:sticky;top:28px;flex-shrink:0;}
+  .panel h2{font-size:14px;letter-spacing:.5px;text-transform:uppercase;color:var(--gold);margin-bottom:4px;}
+  .panel .sub{font-size:11.5px;color:#7f8bb0;margin-bottom:14px;line-height:1.5;}
+  .panel label{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;color:#9aa6c8;margin:12px 0 4px;}
+  .panel input{width:100%;background:#0a1226;border:1px solid #243358;border-radius:8px;color:#fff;padding:9px 10px;font-size:13px;font-family:inherit;}
+  .panel input:focus{outline:none;border-color:var(--gold);}
+  .row2{display:flex;gap:8px;align-items:flex-end;}
+  .divider{height:1px;background:#1f2c4d;margin:16px 0 6px;}
+
+  .tier{background:#0c1530;border:1px solid #1d2a4a;border-radius:10px;padding:10px 10px 12px;margin-top:10px;position:relative;}
+  .tier .thdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:2px;}
+  .tier .tnum{font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;color:#9aa6c8;font-weight:600;}
+  .tier .tnum .star{color:var(--gold);}
+  .tier .tdel{background:#1a2747;border:1px solid #2a3a63;color:#c78;border-radius:6px;width:22px;height:22px;font-size:14px;line-height:1;cursor:pointer;color:#e79;}
+  .tier .tflds{display:flex;gap:8px;}
+  .tier .tflds>div{flex:1;}
+  .tier .tflds label{margin-top:4px;}
+
+  .btnrow{display:flex;gap:8px;margin-top:12px;}
+  .addbtn{flex:1;background:#1a2747;border:1px solid #2a3a63;color:#cdd6f0;border-radius:8px;padding:9px;font-size:12px;cursor:pointer;font-weight:600;}
+  .addbtn:disabled{opacity:.4;cursor:not-allowed;}
+
+  .fmtgroup{display:flex;gap:6px;margin-top:6px;}
+  .fmtbtn,.bgbtn{flex:1;background:#0a1226;border:1px solid #243358;color:#9aa6c8;border-radius:8px;padding:8px 4px;font-size:11px;cursor:pointer;font-weight:600;}
+  .fmtbtn.active,.bgbtn.active{background:var(--gold);color:#0c1430;border-color:var(--gold);}
+
+  .dl{width:100%;margin-top:16px;background:var(--gold);color:#0c1430;border:none;border-radius:10px;padding:13px;font-size:14px;font-weight:800;cursor:pointer;letter-spacing:.3px;}
+  .dl.alt{background:#1a2747;color:#e8ecf5;border:1px solid #2a3a63;margin-top:8px;font-weight:700;}
+  .dl:active{transform:translateY(1px);}
+  .status{font-size:11px;color:#8fd0a0;margin-top:10px;line-height:1.5;min-height:14px;}
+  .status.err{color:#ef9b9b;}
+  .hint{font-size:10.5px;color:#6f7ba0;margin-top:10px;line-height:1.5;}
+
+  /* ---- palco / criativo ---- */
+  .stage{display:flex;flex-direction:column;align-items:center;gap:14px;padding:14px;border-radius:24px;}
+  .stage.checker{background:
+    linear-gradient(45deg,#1b2338 25%,transparent 25%,transparent 75%,#1b2338 75%),
+    linear-gradient(45deg,#1b2338 25%,transparent 25%,transparent 75%,#1b2338 75%),#121829;
+    background-size:22px 22px;background-position:0 0,11px 11px;}
+  .creative{width:490px;background:transparent;padding:0;display:flex;flex-direction:column;gap:14px;
+    font-family:'Poppins',-apple-system,system-ui,sans-serif;}
+
+  .fx-title{font-size:19px;font-weight:800;color:#fff;text-align:center;letter-spacing:.2px;margin-bottom:2px;}
+  .fx-title span{color:var(--gold);}
+
+  .fx-row{display:flex;align-items:center;justify-content:space-between;gap:12px;
+    background:var(--navy-row);border-radius:12px;padding:13px 16px;}
+  .fx-label{font-size:16px;font-weight:400;color:#fff;line-height:1;white-space:nowrap;}
+  .fx-label b{color:var(--gold);font-weight:400;}
+
+  .fx-badge{display:flex;align-items:center;gap:7px;background:var(--navy-badge);
+    border-radius:9px;padding:6px 11px;white-space:nowrap;}
+  .fx-badge .ic{width:18px;height:18px;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+  .fx-badge .ic svg{width:100%;height:100%;display:block;}
+  .fx-badge .btxt{font-size:12.5px;font-weight:700;color:#fff;letter-spacing:.3px;}
+
+  /* faixa destaque (última) — texto em negrito */
+  .fx-row.top{background:var(--gold);}
+  .fx-row.top .fx-label{color:var(--navy-dark);font-weight:700;}
+  .fx-row.top .fx-label b{color:var(--navy-dark);font-weight:700;}
+  .fx-row.top .fx-badge{background:var(--navy-dark);}
+  .fx-row.top .fx-badge .btxt{color:#fff;}
+</style>
+</head>
+<body>
+
+<div class="panel">
+  <h2>Gerador de Faixas de Depósito</h2>
+  <div class="sub">Monte a arte de “Recarregue e ganhe giros”. De 1 a 6 faixas — a última fica sempre destacada em amarelo.</div>
+
+  <label>Título (opcional)</label>
+  <input id="title" type="text" placeholder="Ex.: Recarregue e ganhe giros" value="">
+
+  <div class="divider"></div>
+
+  <label>Faixas de depósito</label>
+  <div id="tiers"></div>
+
+  <div class="btnrow">
+    <button class="addbtn" id="add">＋ Adicionar faixa</button>
+  </div>
+
+  <label>Palavra da recompensa</label>
+  <input id="reward" type="text" value="GIROS">
+
+  <div class="divider"></div>
+
+  <label>Formato</label>
+  <div class="fmtgroup">
+    <button class="fmtbtn active" data-fmt="auto">Automático</button>
+    <button class="fmtbtn" data-fmt="square">Quadrado</button>
+  </div>
+
+  <label>Fundo da imagem</label>
+  <div class="fmtgroup">
+    <button class="bgbtn active" data-bg="transp">Transparente</button>
+    <button class="bgbtn" data-bg="solid">Cor sólida</button>
+  </div>
+  <div id="bgcolorwrap" style="display:none;margin-top:8px;align-items:center;gap:8px;">
+    <input id="bgcolor" type="color" value="#0f1e47" style="width:44px;height:34px;padding:2px;cursor:pointer;">
+    <span class="hint" style="margin-top:0;flex:1;">Use a MESMA cor de fundo do e-mail pra não criar borda.</span>
+  </div>
+
+  <button class="dl" id="download">Baixar PNG</button>
+  <button class="dl alt" id="opentab">Abrir imagem (salvar manual)</button>
+  <div class="status" id="status"></div>
+  <div class="hint">Dica: no valor você pode escrever “500+”, “1.000” etc. Deixe os giros em branco para ocultar o badge.</div>
+</div>
+
+<div class="stage">
+  <div class="creative" id="creative">
+    <div class="fx-title" id="fxTitle"></div>
+    <div id="fxRows"></div>
+  </div>
+</div>
+
+<script>
+/* ---------- ícones ---------- */
+const ICON_GIFT = `<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="3" y="9.5" width="18" height="11.5" rx="1.4" fill="#e33b3b"/>
+  <rect x="2" y="7" width="20" height="4.2" rx="1.2" fill="#ff5a5a"/>
+  <rect x="10.4" y="7" width="3.2" height="14" fill="#f6c945"/>
+  <path d="M12 7C12 7 10.6 3.4 8.4 4.2C6.6 4.9 7.6 7 9.4 7H12Z" fill="#f6c945"/>
+  <path d="M12 7C12 7 13.4 3.4 15.6 4.2C17.4 4.9 16.4 7 14.6 7H12Z" fill="#f6c945"/>
+</svg>`;
+const ICON_TROPHY = `<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M7 3h10v6a5 5 0 0 1-10 0V3Z" fill="#f6c945"/>
+  <path d="M7 4.5H4.2v2A3 3 0 0 0 7.2 9.5" stroke="#f6c945" stroke-width="1.5" fill="none"/>
+  <path d="M17 4.5h2.8v2A3 3 0 0 1 16.8 9.5" stroke="#f6c945" stroke-width="1.5" fill="none"/>
+  <rect x="10.6" y="13.5" width="2.8" height="4" fill="#f6c945"/>
+  <rect x="8" y="17" width="8" height="2.6" rx="1" fill="#f6c945"/>
+</svg>`;
+
+/* ---------- estado ---------- */
+let tiers = [
+  {valor:'25',  giros:'10'},
+  {valor:'50',  giros:'15'},
+  {valor:'100', giros:'20'},
+  {valor:'250', giros:'30'},
+  {valor:'500+',giros:'50'},
+];
+let fmt = 'auto';
+
+/* ---------- painel ---------- */
+const tiersBox = document.getElementById('tiers');
+function drawTiers(){
+  tiersBox.innerHTML='';
+  tiers.forEach((t,i)=>{
+    const last = i===tiers.length-1;
+    const el = document.createElement('div');
+    el.className='tier';
+    el.innerHTML = `
+      <div class="thdr">
+        <span class="tnum">Faixa ${i+1}${last?' <span class="star">★ destaque</span>':''}</span>
+        <button class="tdel" data-i="${i}" ${tiers.length<=1?'disabled style="opacity:.3;cursor:not-allowed"':''}>×</button>
+      </div>
+      <div class="tflds">
+        <div><label>Valor (R$)</label><input data-i="${i}" data-k="valor" type="text" value="${t.valor.replace(/"/g,'&quot;')}"></div>
+        <div><label>Giros</label><input data-i="${i}" data-k="giros" type="text" value="${t.giros.replace(/"/g,'&quot;')}"></div>
+      </div>`;
+    tiersBox.appendChild(el);
+  });
+  document.getElementById('add').disabled = tiers.length>=6;
+  render();
+}
+tiersBox.addEventListener('input',e=>{
+  const i=+e.target.dataset.i, k=e.target.dataset.k;
+  if(k){ tiers[i][k]=e.target.value; render(); }
+});
+tiersBox.addEventListener('click',e=>{
+  if(e.target.classList.contains('tdel')){
+    const i=+e.target.dataset.i;
+    if(tiers.length<=1)return;
+    tiers.splice(i,1); drawTiers();
+  }
+});
+document.getElementById('add').addEventListener('click',()=>{
+  if(tiers.length>=6)return;
+  tiers.push({valor:'', giros:''}); drawTiers();
+});
+document.getElementById('title').addEventListener('input',render);
+document.getElementById('reward').addEventListener('input',render);
+document.querySelectorAll('.fmtbtn').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.fmtbtn').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active'); fmt=b.dataset.fmt; render();
+}));
+
+let bgMode='transp';
+document.querySelectorAll('.bgbtn').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.bgbtn').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active'); bgMode=b.dataset.bg;
+  document.getElementById('bgcolorwrap').style.display = bgMode==='solid'?'flex':'none';
+  render();
+}));
+document.getElementById('bgcolor').addEventListener('input',render);
+
+/* ---------- render do criativo ---------- */
+const creative=document.getElementById('creative');
+function render(){
+  const title=document.getElementById('title').value.trim();
+  const reward=document.getElementById('reward').value.trim();
+  const tEl=document.getElementById('fxTitle');
+  if(title){
+    tEl.style.display='block';
+    // destaca "giros"/última palavra em dourado
+    tEl.innerHTML = title.replace(/(giros?)/i,'<span>$1</span>');
+  } else { tEl.style.display='none'; }
+
+  const rowsBox=document.getElementById('fxRows');
+  rowsBox.innerHTML='';
+  rowsBox.style.display='flex';
+  rowsBox.style.flexDirection='column';
+  rowsBox.style.gap='12px';
+
+  tiers.forEach((t,i)=>{
+    const last=i===tiers.length-1;
+    const valor=(t.valor||'').trim();
+    const giros=(t.giros||'').trim();
+    const row=document.createElement('div');
+    row.className='fx-row'+(last?' top':'');
+    let badge='';
+    if(giros){
+      badge=`<div class="fx-badge"><span class="ic">${last?ICON_TROPHY:ICON_GIFT}</span><span class="btxt">${giros} ${reward}</span></div>`;
+    }
+    row.innerHTML=`<div class="fx-label">Recarregue <b>R$ ${valor||'—'}</b></div>${badge}`;
+    rowsBox.appendChild(row);
+  });
+
+  // fundo: transparente (funde com o e-mail) ou cor sólida
+  const stage=document.querySelector('.stage');
+  if(bgMode==='solid'){
+    creative.style.background=document.getElementById('bgcolor').value;
+    stage.classList.remove('checker');
+  } else {
+    creative.style.background='transparent';
+    stage.classList.add('checker');
+  }
+
+  // formato quadrado: aumenta respiro vertical
+  if(fmt==='square'){
+    creative.style.justifyContent='center';
+    creative.style.minHeight='490px';
+  } else {
+    creative.style.minHeight='';
+    creative.style.justifyContent='';
+  }
+}
+
+/* ---------- exportação ---------- */
+function setStatus(t,err){const s=document.getElementById('status');s.textContent=t;s.className='status'+(err?' err':'');}
+function fname(){return 'faixas-deposito-betdasorte.png';}
+
+async function renderCanvas(){
+  if(typeof html2canvas==='undefined'||window.__h2cfail)throw new Error('lib');
+  try{if(document.fonts&&document.fonts.ready)await document.fonts.ready;}catch(e){}
+  return await html2canvas(creative,{scale:3,useCORS:true,backgroundColor:null,logging:false});
+}
+document.getElementById('download').addEventListener('click',async()=>{
+  setStatus('Gerando…');
+  try{
+    const c=await renderCanvas();
+    const u=c.toDataURL('image/png');
+    const a=document.createElement('a');a.download=fname();a.href=u;
+    document.body.appendChild(a);a.click();a.remove();
+    setStatus('PNG gerado. Se nada baixou, use “Abrir imagem (salvar manual)”.');
+  }catch(e){setStatus('Download bloqueado. Toque em “Abrir imagem (salvar manual)”.',true);}
+});
+document.getElementById('opentab').addEventListener('click',async()=>{
+  setStatus('Gerando imagem…');
+  try{
+    const c=await renderCanvas();
+    const u=c.toDataURL('image/png');
+    const w=window.open('');
+    if(w){w.document.write(`<title>${fname()}</title><body style="margin:0;background:#070c1d;display:flex;justify-content:center;padding:20px"><img style="max-width:100%" src="${u}"></body>`);
+      setStatus('Imagem aberta em nova aba — toque e segure (ou botão direito) → Salvar imagem.');}
+    else setStatus('Habilite pop-ups para abrir a imagem.',true);
+  }catch(e){setStatus('Não foi possível renderizar. Tire um print da pré-visualização.',true);}
+});
+
+drawTiers();
+</script>
+</body>
+</html>
